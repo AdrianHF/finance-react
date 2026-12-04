@@ -48,6 +48,21 @@ FINANCE-REACT
 
 ## Módulos
 
+### `index.html` (CONTEO DE LINEAS DE CODIGO: 27)
+
+```html
+<!--
+ * @file index.html
+ * @description Punto de entrada principal HTML para la aplicación web DINERO$
+ *
+ * Funcionalidades Clave:
+ * - Define la estructura raíz con el contenedor para React (#root)
+ * - Configura la codificación UTF-8 y la adaptabilidad móvil (viewport)
+ * - Importa las fuentes tipográficas de Google Fonts (Bebas Neue y Oswald)
+ * - Carga el favicon y el script del módulo principal de la aplicación
+-->
+```
+
 ### `src/App.jsx` (CONTEO DE LINEAS DE CODIGO: 215)
 
 ```jsx
@@ -285,27 +300,37 @@ FINANCE-REACT
  */
 ```
 
-### `src/index.css` (CONTEO DE LINEAS DE CODIGO: 15)
+### `src/index.css` (CONTEO DE LINEAS DE CODIGO: 24)
 
 ```css
-/* src/index.css */
+/*
+ * @file index.css
+ * @description Estilos globales y configuración base de fuentes para la aplicación
+ *
+ * Funcionalidades Clave:
+ * - Importa las tipografías 'Bebas Neue' y 'Oswald' desde Google Fonts
+ * - Aplica un reseteo global de márgenes, rellenos y modelo de caja
+ * - Establece la fuente 'Oswald' como tipografía predeterminada
+ * - Define el color de fondo general y del texto para el cuerpo del documento
+ */
 ```
 
-### `src/styles/styles.js` (CONTEO DE LINEAS DE CODIGO: 382)
+### `src/styles/styles.js` (CONTEO DE LINEAS DE CODIGO: 393)
 
 ```javascript
 /**
  * @file styles.js
- * @component StylesModule
- * @description Módulo de estilos centralizados en CSS-in-JS que proporciona objetos y funciones generadoras de estilos para toda la aplicación.
+ * @component styles
+ * @description Centraliza los estilos CSS-in-JS, generadores dinámicos e inyecciones globales de la aplicación.
  *
  * Funcionalidades Clave:
- * - Proveer estilos estáticos y reutilizables para tablas, tarjetas, inputs y contenedores.
- * - Generar estilos dinámicos para badges de estado, botones de navegación y barras de progreso.
- * - Incluir inyecciones de CSS global para normalización de elementos de formulario.
- * - Asegurar la consistencia visual y de diseño en componentes de interfaz.
+ * - Proporciona objetos de estilos estáticos para tarjetas, tablas, inputs y botones.
+ * - Incluye generadores dinámicos para badges de estado y barras de progreso.
+ * - Define estilos personalizados con estética inspirada en hojas de cálculo (Excel).
+ * - Centraliza reglas tipográficas, de espaciado y colores institucionales.
+ * - Exporta inyecciones CSS crudas para resetear elementos nativos (spinners numéricos).
  *
- * @returns {Object} Colección de objetos de estilo y funciones generadoras de CSS-in-JS.
+ * @returns {Object} Colección de objetos de estilo y funciones generadoras CSS-in-JS.
  *
  * @public:  getStatusBadgeStyle, tabButtonStyle, tabButtonStyleBuckets, mobileTabButtonStyle, textButtonStyle, excelDropdownStyle, excelCardStyle, excelThStyle, excelTdStyle, excelTrStyle, bucketLabelStyle, metricsHeaderContainer, sectionTitleStyle, placeholderCardStyle, tableCardStyle, thStyle, tdStyle, trHoverStyle, emptyDashStyle, infoIconStyle, progressBarTrackStyle, progressBarFillStyle, numberInputResetCSS
  */

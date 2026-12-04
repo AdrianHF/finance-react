@@ -1,15 +1,16 @@
 /**
  * @file styles.js
- * @component StylesModule
- * @description Módulo de estilos centralizados en CSS-in-JS que proporciona objetos y funciones generadoras de estilos para toda la aplicación.
+ * @component styles
+ * @description Centraliza los estilos CSS-in-JS, generadores dinámicos e inyecciones globales de la aplicación.
  *
  * Funcionalidades Clave:
- * - Proveer estilos estáticos y reutilizables para tablas, tarjetas, inputs y contenedores.
- * - Generar estilos dinámicos para badges de estado, botones de navegación y barras de progreso.
- * - Incluir inyecciones de CSS global para normalización de elementos de formulario.
- * - Asegurar la consistencia visual y de diseño en componentes de interfaz.
+ * - Proporciona objetos de estilos estáticos para tarjetas, tablas, inputs y botones.
+ * - Incluye generadores dinámicos para badges de estado y barras de progreso.
+ * - Define estilos personalizados con estética inspirada en hojas de cálculo (Excel).
+ * - Centraliza reglas tipográficas, de espaciado y colores institucionales.
+ * - Exporta inyecciones CSS crudas para resetear elementos nativos (spinners numéricos).
  *
- * @returns {Object} Colección de objetos de estilo y funciones generadoras de CSS-in-JS.
+ * @returns {Object} Colección de objetos de estilo y funciones generadoras CSS-in-JS.
  *
  * @public:  getStatusBadgeStyle, tabButtonStyle, tabButtonStyleBuckets, mobileTabButtonStyle, textButtonStyle, excelDropdownStyle, excelCardStyle, excelThStyle, excelTdStyle, excelTrStyle, bucketLabelStyle, metricsHeaderContainer, sectionTitleStyle, placeholderCardStyle, tableCardStyle, thStyle, tdStyle, trHoverStyle, emptyDashStyle, infoIconStyle, progressBarTrackStyle, progressBarFillStyle, numberInputResetCSS
  */
@@ -79,6 +80,7 @@ export const tabButtonStyle = (isActive) => ({
   transition: 'background 0.2s',
   margin: 0,
   display: 'block',
+  borderLeft: isActive ? '3px solid #465c73' : '3px solid transparent',
 });
 
 /**
@@ -96,11 +98,12 @@ export const tabButtonStyleBuckets = (isActive) => ({
   fontSize: '15px',
   cursor: 'pointer',
   color: '#ffffff',
-  backgroundColor: isActive ? '#e9925f' : '#e4a580',
+  backgroundColor: isActive ? '#465c73' : 'transparent',
   fontWeight: isActive ? '600' : 'normal',
   transition: 'background 0.2s',
   margin: 0,
   display: 'block',
+  borderLeft: isActive ? '3px solid #ffffff' : '3px solid transparent',
 });
 
 /**
@@ -132,13 +135,13 @@ export const mobileTabButtonStyle = (isActive) => ({
  * @returns {CSSProperties} Estilos para botones de alternancia.
  */
 export const textButtonStyle = (isHighlighted) => ({
-  backgroundColor: isHighlighted ? '#2e3a48' : 'transparent',
-  color: isHighlighted ? '#ffffff' : '#64748b',
-  border: isHighlighted ? '1px solid #2e3a48' : '1px solid transparent',
-  borderRadius: '8px',
+  backgroundColor: isHighlighted ? '#465c73' : '#ffffff',
+  color: isHighlighted ? '#ffffff' : '#465c73',
+  border: '1px solid #465c73',
+  borderRadius: '0px',
   padding: '6px 14px',
   fontSize: '13px',
-  fontWeight: '600',
+  fontWeight: '500',
   cursor: 'pointer',
   transition: 'all 0.2s',
   outline: 'none',
@@ -151,11 +154,12 @@ export const textButtonStyle = (isHighlighted) => ({
 export const excelDropdownStyle = {
   padding: '6px 13px',
   fontSize: '13px',
-  fontWeight: '600',
-  color: '#475569',
+  fontFamily: 'ui-monospace, monospace',
+  fontWeight: '500',
+  color: '#465c73',
   backgroundColor: '#ffffff',
-  border: '1px solid #cbd5e1',
-  borderRadius: '6px',
+  border: '1px solid #465c73',
+  borderRadius: '0px',
   cursor: 'pointer',
   outline: 'none',
 };
@@ -166,9 +170,9 @@ export const excelDropdownStyle = {
  */
 export const excelCardStyle = {
   backgroundColor: '#ffffff',
-  borderRadius: '8px',
-  border: '1px solid #cbd5e1',
-  boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
+  borderRadius: '0px',
+  border: '1px solid #465c73',
+  boxShadow: 'none',
   overflow: 'hidden',
 };
 
@@ -179,10 +183,11 @@ export const excelCardStyle = {
 export const excelThStyle = {
   padding: '10px 14px',
   fontSize: '11px',
+  fontFamily: 'ui-monospace, monospace',
   fontWeight: '700',
-  color: '#475569',
-  borderBottom: '2px solid #cbd5e1',
-  borderRight: '1px solid #e2e8f0',
+  color: '#465c73',
+  borderBottom: '2px solid #465c73',
+  borderRight: '1px dashed #cbd5e1',
   cursor: 'pointer',
   textAlign: 'left',
   userSelect: 'none',
@@ -196,9 +201,10 @@ export const excelThStyle = {
 export const excelTdStyle = {
   padding: '10px 14px',
   fontSize: '13px',
+  fontFamily: 'ui-monospace, monospace',
   color: '#334155',
   borderBottom: '1px solid #e2e8f0',
-  borderRight: '1px solid #f1f5f9',
+  borderRight: '1px dashed #e2e8f0',
   whiteSpace: 'nowrap',
 };
 
@@ -216,11 +222,12 @@ export const excelTrStyle = {
  * @type {CSSProperties}
  */
 export const bucketLabelStyle = {
-  backgroundColor: '#f8fafc',
+  backgroundColor: '#ffffff',
   padding: '2px 6px',
-  borderRadius: '4px',
-  border: '1px solid #e2e8f0',
+  borderRadius: '0px',
+  border: '1px dashed #465c73',
   fontSize: '11px',
+  fontFamily: 'ui-monospace, monospace',
 };
 
 /**
@@ -240,10 +247,11 @@ export const metricsHeaderContainer = {
  * @type {CSSProperties}
  */
 export const sectionTitleStyle = {
-  color: '#0f172a',
+  color: '#465c73',
   fontSize: '15px',
-  fontWeight: '600',
-  letterSpacing: '0.02em',
+  fontWeight: '500',
+  letterSpacing: '0.2em',
+  textTransform: 'uppercase',
 };
 
 /**
@@ -252,11 +260,11 @@ export const sectionTitleStyle = {
  */
 export const placeholderCardStyle = {
   backgroundColor: '#ffffff',
-  border: '1px dashed #cbd5e1',
-  borderRadius: '13px',
+  border: '1px dashed #465c73',
+  borderRadius: '0px',
   padding: '40px 20px',
   textAlign: 'center',
-  color: '#64748b',
+  color: '#465c73',
 };
 
 /**
@@ -265,9 +273,9 @@ export const placeholderCardStyle = {
  */
 export const tableCardStyle = {
   backgroundColor: '#ffffff',
-  borderRadius: '13px',
-  border: '1px solid #e2e8f0',
-  boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
+  borderRadius: '0px',
+  border: '1px solid #465c73',
+  boxShadow: 'none',
 };
 
 /**
@@ -277,11 +285,13 @@ export const tableCardStyle = {
 export const thStyle = {
   padding: '13px 14px',
   fontSize: '11px',
+  fontFamily: 'ui-monospace, monospace',
   fontWeight: '600',
-  color: '#64748b',
+  color: '#465c73',
   textTransform: 'uppercase',
+  letterSpacing: '0.1em',
   textAlign: 'left',
-  borderBottom: '2px solid #e2e8f0',
+  borderBottom: '3px solid #465c73',
   cursor: 'pointer',
   whiteSpace: 'nowrap',
 };
@@ -293,8 +303,9 @@ export const thStyle = {
 export const tdStyle = {
   padding: '13px 14px',
   fontSize: '13px',
+  fontFamily: 'ui-monospace, monospace',
   color: '#334155',
-  borderBottom: '1px solid #f1f5f9',
+  borderBottom: '1px solid #e2e8f0',
   whiteSpace: 'nowrap',
 };
 
@@ -356,8 +367,8 @@ export const progressBarTrackStyle = {
 export const progressBarFillStyle = (porcentaje) => ({
   height: '100%',
   width: `${Math.min(100, Math.max(0, porcentaje))}%`,
-  backgroundColor: porcentaje >= 100 ? '#588157' : '#415a77',
-  borderRadius: '4px',
+  backgroundColor: porcentaje >= 100 ? '#588157' : '#465c73',
+  borderRadius: '0px',
   transition: 'width 0.3s ease',
 });
 
