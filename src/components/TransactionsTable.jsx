@@ -27,7 +27,7 @@ import {
   emptyDashStyle,
   bucketLabelStyle,
 } from '../styles/styles';
-
+import TransactionsChart from './TransactionsChart';
 /**
  * Objeto con las métricas resumidas del mes actual.
  * @typedef {Object} MetricasResumen
@@ -124,6 +124,8 @@ export default function TransactionsTable({
   const fmt = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
+  <>
+      <TransactionsChart data={sortedData} isMobile={isMobile} />
     <div style={{ ...tableCardStyle, padding: isMobile ? '16px' : '24px' }}>
       <div
         style={{
@@ -362,5 +364,6 @@ export default function TransactionsTable({
         </table>
       </div>
     </div>
+    </>
   );
 }
